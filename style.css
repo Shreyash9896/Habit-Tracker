@@ -1,0 +1,500 @@
+/* ================================================================
+   style.css — Habit Tracker Styles
+   
+   Structure:
+   1. CSS Variables (colours, spacing, fonts)
+   2. Reset & Base
+   3. Header
+   4. Points Banner
+   5. Add Habit Section
+   6. Habits List & Cards
+   7. Streak Badge
+   8. Rewards Section
+   9. Buttons
+   10. Animations
+   11. Footer
+   12. Responsive (mobile)
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. CSS VARIABLES
+   Define all colours and values in one place so they're easy
+   to change throughout the whole project.
+---------------------------------------------------------------- */
+:root {
+  --bg:           #faf7f2;       /* warm off-white background      */
+  --surface:      #ffffff;       /* card / panel background         */
+  --border:       #e8e2d9;       /* soft border colour              */
+  --text-primary: #1a1714;       /* dark text                       */
+  --text-secondary: #7a6f65;     /* muted text                      */
+  --accent:       #d4622a;       /* warm orange — main accent       */
+  --accent-light: #fdeee6;       /* soft tint of accent             */
+  --green:        #2a7a4b;       /* success / done                  */
+  --green-light:  #e6f5ec;       /* success tint                    */
+  --red:          #c0392b;       /* missed / danger                 */
+  --red-light:    #fce8e6;       /* danger tint                     */
+  --gold:         #c8963c;       /* streak / points highlight       */
+  --gold-light:   #fdf4e3;       /* gold tint                       */
+  --radius:       12px;          /* standard border-radius           */
+  --shadow:       0 2px 12px rgba(0,0,0,0.07); /* card shadow       */
+  --font-display: 'Fraunces', serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+
+/* ----------------------------------------------------------------
+   2. RESET & BASE
+   Remove default browser styles and set up base typography.
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;   /* padding/border included in width */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Content wrapper — keeps everything centred and readable */
+header, section, footer {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* ----------------------------------------------------------------
+   3. HEADER
+---------------------------------------------------------------- */
+.app-header {
+  padding-top: 48px;
+  padding-bottom: 16px;
+  text-align: center;
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.app-subtitle {
+  margin-top: 8px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+
+/* ----------------------------------------------------------------
+   4. POINTS BANNER
+---------------------------------------------------------------- */
+.points-banner {
+  margin: 24px auto;
+}
+
+.points-box {
+  background: linear-gradient(135deg, var(--accent) 0%, #b84e1e 100%);
+  border-radius: var(--radius);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(212, 98, 42, 0.35);
+}
+
+.points-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.points-value {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  /* Animated bump when points change (added via JS) */
+  transition: transform 0.2s ease;
+}
+
+/* This class is added/removed by JS to animate the number */
+.points-value.bump {
+  transform: scale(1.25);
+}
+
+
+/* ----------------------------------------------------------------
+   5. ADD HABIT SECTION
+---------------------------------------------------------------- */
+.add-habit-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.add-habit-form {
+  display: flex;
+  gap: 10px;
+}
+
+/* Text input for habit name */
+.habit-input {
+  flex: 1;                       /* takes up remaining space */
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.habit-input:focus {
+  border-color: var(--accent);   /* highlight on focus */
+}
+
+.habit-input::placeholder {
+  color: var(--text-secondary);
+}
+
+
+/* ----------------------------------------------------------------
+   6. HABITS LIST & CARDS
+---------------------------------------------------------------- */
+.habits-section {
+  margin-bottom: 40px;
+}
+
+/* Message shown when no habits are added yet */
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  padding: 32px;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* Container for all habit cards */
+.habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual habit card */
+.habit-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  /* Slide-in animation when card first appears */
+  animation: slideIn 0.3s ease forwards;
+}
+
+/* Left section of the card: name + streak */
+.habit-info {
+  flex: 1;
+}
+
+.habit-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+/* Buttons on the right side of the card */
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;    /* don't shrink these buttons */
+}
+
+/* Green highlight when habit is marked done today */
+.habit-card.done {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+/* Red highlight when habit was missed */
+.habit-card.missed {
+  border-color: var(--red);
+  background: var(--red-light);
+}
+
+
+/* ----------------------------------------------------------------
+   7. STREAK BADGE
+   The small tag showing "🔥 3 day streak"
+---------------------------------------------------------------- */
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;           /* pill shape */
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid #f0d48a;
+}
+
+/* Extra glow when streak is 7 or more (added by JS) */
+.streak-badge.hot {
+  background: linear-gradient(90deg, #ffe066, #ffc94d);
+  color: #7a4e00;
+  border-color: #e8a800;
+  box-shadow: 0 0 8px rgba(255, 190, 0, 0.5);
+}
+
+
+/* ----------------------------------------------------------------
+   8. REWARDS SECTION
+---------------------------------------------------------------- */
+.rewards-section {
+  margin-bottom: 48px;
+}
+
+.rewards-hint {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* Grid layout for reward cards */
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+/* Individual reward card */
+.reward-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.2s;
+}
+
+.reward-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.reward-emoji {
+  font-size: 2rem;
+}
+
+.reward-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.reward-cost {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--gold-light);
+  padding: 2px 10px;
+  border-radius: 99px;
+}
+
+
+/* ----------------------------------------------------------------
+   9. BUTTONS
+---------------------------------------------------------------- */
+
+/* Shared base styles for all buttons */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.96);        /* small press effect */
+}
+
+/* Orange "Add Habit" button */
+.btn-add {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 12px 20px;
+}
+
+.btn-add:hover {
+  background: #c0541e;
+}
+
+/* Green "Mark Done" button */
+.btn-done {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.btn-done:hover {
+  background: #1f6338;
+}
+
+/* Red "Missed" button */
+.btn-missed {
+  background: var(--red-light);
+  color: var(--red);
+  border: 1.5px solid var(--red);
+}
+
+.btn-missed:hover {
+  background: #f5d0cc;
+}
+
+/* Redeem button on reward cards */
+.btn-redeem {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn-redeem:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Delete habit button (small ×) */
+.btn-delete {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.btn-delete:hover {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+/* Disabled state — used after marking done or missed for the day */
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ----------------------------------------------------------------
+   10. ANIMATIONS
+---------------------------------------------------------------- */
+
+/* Habit card slides in from slightly below when created */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Points number pulses when updated */
+@keyframes bumpAnim {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.points-value.bump {
+  animation: bumpAnim 0.35s ease;
+}
+
+
+/* ----------------------------------------------------------------
+   11. FOOTER
+---------------------------------------------------------------- */
+.app-footer {
+  text-align: center;
+  padding: 24px 20px 40px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+
+/* ----------------------------------------------------------------
+   12. RESPONSIVE — Mobile adjustments
+---------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .add-habit-form {
+    flex-direction: column;     /* stack input and button vertically */
+  }
+
+  .btn-add {
+    width: 100%;
+  }
+
+  .habit-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .habit-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .rewards-grid {
+    grid-template-columns: 1fr 1fr;  /* 2 columns on small screens */
+  }
+
+  .points-box {
+    padding: 16px 20px;
+  }
+}

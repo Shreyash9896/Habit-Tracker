@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habit Tracker 🌱</title>
+
+  <!-- Link to our external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER — App title and subtitle
+  ============================================================ -->
+  <header class="app-header">
+    <h1 class="app-title">🌱 Habit Tracker</h1>
+    <p class="app-subtitle">Build streaks. Earn rewards. Grow daily.</p>
+  </header>
+
+  <!-- ============================================================
+       POINTS BANNER — Shows current total points
+  ============================================================ -->
+  <section class="points-banner">
+    <div class="points-box">
+      <span class="points-label">Your Points</span>
+      <!-- This span is updated by JavaScript whenever points change -->
+      <span class="points-value" id="totalPoints">0</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADD HABIT FORM — Input + button to create a new habit
+  ============================================================ -->
+  <section class="add-habit-section">
+    <h2 class="section-title">Add a New Habit</h2>
+    <div class="add-habit-form">
+      <!-- Text input for habit name -->
+      <input
+        type="text"
+        id="habitInput"
+        class="habit-input"
+        placeholder="e.g. Drink Water, Gym, Study..."
+        maxlength="40"
+      />
+      <!-- Button triggers addHabit() in script.js -->
+      <button class="btn btn-add" onclick="addHabit()">+ Add Habit</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HABITS LIST — All habits are rendered here by JavaScript
+  ============================================================ -->
+  <section class="habits-section">
+    <h2 class="section-title">My Habits</h2>
+
+    <!-- Empty state shown when no habits exist (hidden by JS when habits exist) -->
+    <p class="empty-state" id="emptyState">
+      No habits yet! Add one above to get started. 🚀
+    </p>
+
+    <!-- Habit cards are injected here by renderHabits() in script.js -->
+    <div class="habits-list" id="habitsList"></div>
+  </section>
+
+  <!-- ============================================================
+       REWARDS SECTION — Shows available rewards to redeem
+  ============================================================ -->
+  <section class="rewards-section">
+    <h2 class="section-title">🎁 Rewards</h2>
+    <p class="rewards-hint">Earn points by completing habits, then redeem below!</p>
+
+    <!-- Each reward card has a cost and triggers redeemReward() in script.js -->
+    <div class="rewards-grid">
+
+      <div class="reward-card">
+        <span class="reward-emoji">🎬</span>
+        <span class="reward-name">Watch a Movie</span>
+        <span class="reward-cost">50 pts</span>
+        <button class="btn btn-redeem" onclick="redeemReward('Watch a Movie', 50)">Redeem</button>
+      </div>
+
+      <div class="reward-card">
+        <span class="reward-emoji">🍕</span>
+        <span class="reward-name">Order Food</span>
+        <span class="reward-cost">100 pts</span>
+        <button class="btn btn-redeem" onclick="redeemReward('Order Food', 100)">Redeem</button>
+      </div>
+
+      <div class="reward-card">
+        <span class="reward-emoji">🎮</span>
+        <span class="reward-name">Gaming Session</span>
+        <span class="reward-cost">75 pts</span>
+        <button class="btn btn-redeem" onclick="redeemReward('Gaming Session', 75)">Redeem</button>
+      </div>
+
+      <div class="reward-card">
+        <span class="reward-emoji">😴</span>
+        <span class="reward-name">Sleep In</span>
+        <span class="reward-cost">30 pts</span>
+        <button class="btn btn-redeem" onclick="redeemReward('Sleep In', 30)">Redeem</button>
+      </div>
+
+      <div class="reward-card">
+        <span class="reward-emoji">🛍️</span>
+        <span class="reward-name">Shopping Spree</span>
+        <span class="reward-cost">200 pts</span>
+        <button class="btn btn-redeem" onclick="redeemReward('Shopping Spree', 200)">Redeem</button>
+      </div>
+
+      <div class="reward-card">
+        <span class="reward-emoji">📚</span>
+        <span class="reward-name">Buy a Book</span>
+        <span class="reward-cost">60 pts</span>
+        <button class="btn btn-redeem" onclick="redeemReward('Buy a Book', 60)">Redeem</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Keep going — every habit counts. 💪</p>
+  </footer>
+
+  <!-- Link to our JavaScript file (placed at end of body so HTML loads first) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
